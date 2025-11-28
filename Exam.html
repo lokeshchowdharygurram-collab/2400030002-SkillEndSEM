@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Feedback Form</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  form { width: 350px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+  input, select, textarea { width: 100%; padding: 8px; margin-top: 10px; }
+  button { width: 100%; padding: 10px; margin-top: 15px; }
+  #success { color: green; margin-top: 15px; display: none; }
+</style>
+</head>
+<body>
+
+<h2>Student Feedback Form</h2>
+
+<form id="feedbackForm">
+  <input type="text" id="name" placeholder="Enter Name">
+  <select id="course">
+    <option value="">Select Course</option>
+    <option>Web Development</option>
+    <option>Python</option>
+    <option>Java</option>
+    <option>Networking</option>
+  </select>
+  <select id="rating">
+    <option value="">Select Rating</option>
+    <option>Excellent</option>
+    <option>Good</option>
+    <option>Average</option>
+    <option>Poor</option>
+  </select>
+  <textarea id="comments" rows="4" placeholder="Enter Comments"></textarea>
+  <input type="file" id="file">
+  <button type="submit">Submit</button>
+</form>
+
+<p id="success">Feedback submitted successfully!</p>
+
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let course = document.getElementById("course").value;
+  let rating = document.getElementById("rating").value;
+  let comments = document.getElementById("comments").value.trim();
+  let file = document.getElementById("file").files[0];
+
+  if (!name || !course || !rating || !comments || !file) {
+    alert("Please fill all fields and upload a file.");
+    return;
+  }
+
+  console.log({
+    name: name,
+    course: course,
+    rating: rating,
+    comments: comments,
+    file: file.name
+  });
+
+  document.getElementById("success").style.display = "block";
+  this.reset();
+});
+</script>
+
+</body>
+</html>
